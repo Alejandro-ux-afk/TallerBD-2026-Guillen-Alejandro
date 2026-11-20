@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+
+<!-- ==========================================================================
+     1. CABECERA Y ENLACE A ESTILOS
+     ========================================================================== -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso | Control de Préstamos</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-card" aria-labelledby="login-title">
+
+      <!-- ======================================================================
+           2. ENCABEZADO DE MARCA Y TÍTULO
+           ====================================================================== -->
+      <div class="brand-mark">CT</div>
+      <p class="eyebrow">Departamento de Soporte</p>
+      <h1 id="login-title">Control de préstamos</h1>
+      <p class="muted">Gestión y seguimiento de equipo tecnológico</p>
+
+      <!-- ======================================================================
+           3. FORMULARIO DE ACCESO (Controlado por app.js)
+           ====================================================================== -->
+      <form id="loginForm" class="stack-form">
+        <label for="nombre_usuario">Usuario</label>
+        <input id="nombre_usuario" name="nombre_usuario" type="text" placeholder="Ej. admin_soporte" required>
+
+        <label for="rol_aplicacion">Perfil de acceso</label>
+        <select id="rol_aplicacion" name="rol_aplicacion" required>
+          <option value="">Selecciona un perfil</option>
+          <option value="ADMINISTRADOR">Administrador</option>
+          <option value="CONSULTA">Consulta</option>
+        </select>
+
+        <button class="button button-primary button-block" type="submit">Iniciar sesión</button>
+        <p id="loginMessage" class="form-message" role="status"></p>
+      </form>
+
+      <!-- ======================================================================
+           4. AVISO INFERIOR DE MODO DEMOSTRATIVO
+           ====================================================================== -->
+      <div class="notice notice-info"><strong>Modo demostrativo:</strong> este acceso solo guarda el perfil en el navegador. No es autenticación real.</div>
+
+    </section>
+  </main>
+
+  <!-- Conexión con la lógica JavaScript -->
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>
