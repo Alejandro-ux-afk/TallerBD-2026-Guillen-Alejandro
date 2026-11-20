@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+
+<!-- ==========================================================================
+     1. CABECERA Y ENLACE A ESTILOS
+     ========================================================================== -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Préstamos | Control de Préstamos</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body data-protected="true">
+    <div class="app-shell">
+
+        <!-- ====================================================================
+             2. MENÚ LATERAL IZQUIERDO (SIDEBAR)
+             ==================================================================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <span class="brand-mark">CT</span>
+                <span>Control<br><strong>Tech</strong></span>
+            </div>
+
+            <nav class="main-nav">
+                <a class="nav-link" href="index.html">Resumen</a>
+                <a class="nav-link" href="equipos.html">Equipos</a>
+                <a class="nav-link" href="solicitantes.html">Solicitantes</a>
+                <a class="nav-link active" href="prestamos.html">Préstamos</a>
+                <a class="nav-link" href="devoluciones.html">Devoluciones</a>
+                <a class="nav-link" href="consultas.html">Consultas</a>
+            </nav>
+        </aside>
+
+        <div class="main-area">
+
+            <!-- ================================================================
+                 3. BARRA SUPERIOR (TÍTULO, PERFIL Y BOTÓN CERRAR SESIÓN)
+                 ================================================================ -->
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div>
+                    <p class="eyebrow">Entregas</p>
+                    <h1>Registro de préstamos</h1>
+                </div>
+                <div class="user-area">
+                    <span id="currentUser" class="user-chip"></span>
+                    <button class="button button-ghost" data-logout>Cerrar sesión</button>
+                </div>
+            </header>
+
+            <main class="content">
+
+                <!-- ============================================================
+                     4. ENCABEZADO DE SECCIÓN
+                     ============================================================ -->
+                <div class="page-intro">
+                    <div>
+                        <p class="eyebrow">Operación transaccional</p>
+                        <h2>Registrar una entrega</h2>
+                        <p>El equipo debe estar disponible y no puede tener otro préstamo activo.</p>
+                    </div>
+                </div>
+
+                <!-- ============================================================
+                     5. FORMULARIO PARA NUEVO PRÉSTAMO (OCULTO EN PERFIL CONSULTA)
+                     ============================================================ -->
+                <section class="panel admin-only">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">Formulario demostrativo</p>
+                            <h3>Nuevo préstamo</h3>
+                        </div>
+                        <span class="tag">Sin persistencia</span>
+                    </div>
+
+                    <form class="form-grid demo-form">
+                        <label>Equipo
+                            <select name="equipo_id">
+                                <option>EQ-LAP-002 · Dell Latitude 5420</option>
+                                <option>EQ-PRO-001 · Epson PowerLite X49</option>
+                                <option>EQ-RED-001 · Cisco SG350-10</option>
+                            </select>
+                        </label>
+
+                        <label>Solicitante
+                            <select name="solicitante_id">
+                                <option>EMP-002 · Carlos Martínez Ruiz</option>
+                                <option>EMP-003 · Sofía Ramírez Torres</option>
+                            </select>
+                        </label>
+
+                        <label>Fecha del préstamo
+                            <input name="fecha_prestamo" type="datetime-local" value="2026-11-20T10:00">
+                        </label>
+
+                        <label>Devolución prevista
+                            <input name="fecha_devolucion_prevista" type="date" value="2026-11-27">
+                        </label>
+
+                        <label>Usuario que registra
+                            <select name="usuario_prestamo_id">
+                                <option>1 · admin_soporte</option>
+                            </select>
+                        </label>
+
+                        <label class="field-wide">Observaciones
+                            <textarea name="observaciones" rows="2" placeholder="Motivo o notas de la entrega"></textarea>
+                        </label>
+
+                        <div class="field-wide form-actions">
+                            <button class="button button-primary" type="submit">Registrar demostración</button>
+                            <button class="button button-secondary" type="reset">Limpiar</button>
+                        </div>
+                    </form>
+
+                    <p class="form-message" data-form-message></p>
+                </section>
+
+                <!-- ============================================================
+                     6. TABLA DE PRÉSTAMOS ACTIVOS
+                     ============================================================ -->
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">Seguimiento</p>
+                            <h3>Préstamos activos</h3>
+                        </div>
+                        <span class="status status-danger">1 vencido</span>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table id="prestamosTable">
+                            <thead>
+                                <tr>
+                                    <th>Préstamo</th>
+                                    <th>Equipo</th>
+                                    <th>Solicitante</th>
+                                    <th>Fecha del préstamo</th>
+                                    <th>Devolución prevista</th>
+                                    <th>Estado</th>
+                                    <th class="admin-only">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>#1001</strong></td>
+                                    <td>EQ-LAP-001 · Lenovo ThinkPad E14</td>
+                                    <td>María López Hernández</td>
+                                    <td>2026-11-15 09:30</td>
+                                    <td>2026-11-18</td>
+                                    <td><span class="status status-danger">ACTIVO / VENCIDO</span></td>
+                                    <td class="admin-only"><a class="link-button" href="devoluciones.html">Recibir</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ============================================================
+                     7. AVISO DE REGLA DE NEGOCIO (TRANSACCIONES)
+                     ============================================================ -->
+                <div class="notice notice-warning"><strong>Regla de negocio:</strong> el préstamo real deberá actualizar equipo y préstamo dentro de una transacción para evitar registros incompletos.</div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Conexión con la lógica JavaScript -->
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>
