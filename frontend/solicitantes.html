@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+
+<!-- ==========================================================================
+     1. CABECERA Y ENLACE A ESTILOS
+     ========================================================================== -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solicitantes | Control de Préstamos</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body data-protected="true">
+    <div class="app-shell">
+
+        <!-- ====================================================================
+             2. MENÚ LATERAL IZQUIERDO (SIDEBAR)
+             ==================================================================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <span class="brand-mark">CT</span>
+                <span>Control<br><strong>Tech</strong></span>
+            </div>
+
+            <nav class="main-nav">
+                <a class="nav-link" href="index.html">Resumen</a>
+                <a class="nav-link" href="equipos.html">Equipos</a>
+                <a class="nav-link active" href="solicitantes.html">Solicitantes</a>
+                <a class="nav-link" href="prestamos.html">Préstamos</a>
+                <a class="nav-link" href="devoluciones.html">Devoluciones</a>
+                <a class="nav-link" href="consultas.html">Consultas</a>
+            </nav>
+        </aside>
+
+        <div class="main-area">
+
+            <!-- ================================================================
+                 3. BARRA SUPERIOR (TÍTULO, PERFIL Y BOTÓN CERRAR SESIÓN)
+                 ================================================================ -->
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div>
+                    <p class="eyebrow">Personas</p>
+                    <h1>Solicitantes</h1>
+                </div>
+                <div class="user-area">
+                    <span id="currentUser" class="user-chip"></span>
+                    <button class="button button-ghost" data-logout>Cerrar sesión</button>
+                </div>
+            </header>
+
+            <main class="content">
+
+                <!-- ============================================================
+                     4. ENCABEZADO DE SECCIÓN
+                     ============================================================ -->
+                <div class="page-intro">
+                    <div>
+                        <p class="eyebrow">Registro institucional</p>
+                        <h2>Personas que solicitan equipos</h2>
+                        <p>La versión actual usa el campo <code>departamento</code> de la tabla <code>solicitantes</code>.</p>
+                    </div>
+                </div>
+
+                <!-- ============================================================
+                     5. FORMULARIO PARA REGISTRAR SOLICITANTE (SOLO ADMIN)
+                     ============================================================ -->
+                <section class="panel admin-only">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">Formulario demostrativo</p>
+                            <h3>Registrar solicitante</h3>
+                        </div>
+                        <span class="tag">Sin persistencia</span>
+                    </div>
+
+                    <form class="form-grid demo-form">
+                        <label>Número institucional
+                            <input name="numero_institucional" required placeholder="EMP-004">
+                        </label>
+
+                        <label>Nombre completo
+                            <input name="nombre_completo" required placeholder="Nombre y apellidos">
+                        </label>
+
+                        <label>Departamento
+                            <input name="departamento" required placeholder="Área o departamento">
+                        </label>
+
+                        <label>Teléfono
+                            <input name="telefono" placeholder="555-0104">
+                        </label>
+
+                        <label>Correo
+                            <input name="correo" type="email" placeholder="persona@institucion.edu">
+                        </label>
+
+                        <label>Activo
+                            <select name="activo">
+                                <option value="1">Sí</option>
+                                <option value="0">No</option>
+                            </select>
+                        </label>
+
+                        <div class="field-wide form-actions">
+                            <button class="button button-primary" type="submit">Guardar demostración</button>
+                            <button class="button button-secondary" type="reset">Limpiar</button>
+                        </div>
+                    </form>
+
+                    <p class="form-message" data-form-message></p>
+                </section>
+
+                <!-- ============================================================
+                     6. TABLA DE SOLICITANTES REGISTRADOS Y BUSCADOR
+                     ============================================================ -->
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">Directorio</p>
+                            <h3>Solicitantes registrados</h3>
+                        </div>
+                        <input class="table-search" data-table-search="solicitantesTable" placeholder="Buscar persona..." aria-label="Buscar solicitante">
+                    </div>
+
+                    <div class="table-wrap">
+                        <table id="solicitantesTable">
+                            <thead>
+                                <tr>
+                                    <th>No. institucional</th>
+                                    <th>Nombre completo</th>
+                                    <th>Departamento</th>
+                                    <th>Teléfono</th>
+                                    <th>Correo</th>
+                                    <th>Activo</th>
+                                    <th class="admin-only">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>EMP-001</strong></td>
+                                    <td>María López Hernández</td>
+                                    <td>Departamento Académico</td>
+                                    <td>555-0101</td>
+                                    <td>maria.lopez@institucion.edu</td>
+                                    <td><span class="status status-success">ACTIVO</span></td>
+                                    <td class="admin-only"><button class="link-button">Editar</button> <button class="link-button danger">Eliminar</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>EMP-002</strong></td>
+                                    <td>Carlos Martínez Ruiz</td>
+                                    <td>Servicios Administrativos</td>
+                                    <td>555-0102</td>
+                                    <td>carlos.martinez@institucion.edu</td>
+                                    <td><span class="status status-success">ACTIVO</span></td>
+                                    <td class="admin-only"><button class="link-button">Editar</button> <button class="link-button danger">Eliminar</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>EMP-003</strong></td>
+                                    <td>Sofía Ramírez Torres</td>
+                                    <td>Ingeniería y Laboratorios</td>
+                                    <td>555-0103</td>
+                                    <td>sofia.ramirez@institucion.edu</td>
+                                    <td><span class="status status-success">ACTIVO</span></td>
+                                    <td class="admin-only"><button class="link-button">Editar</button> <button class="link-button danger">Eliminar</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Conexión con la lógica JavaScript -->
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>
