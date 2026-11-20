@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+
+<!-- ==========================================================================
+     1. CABECERA Y ENLACE A ESTILOS
+     ========================================================================== -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Devoluciones | Control de Préstamos</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body data-protected="true">
+    <div class="app-shell">
+
+        <!-- ====================================================================
+             2. MENÚ LATERAL IZQUIERDO (SIDEBAR)
+             ==================================================================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <span class="brand-mark">CT</span>
+                <span>Control<br><strong>Tech</strong></span>
+            </div>
+
+            <nav class="main-nav">
+                <a class="nav-link" href="index.html">Resumen</a>
+                <a class="nav-link" href="equipos.html">Equipos</a>
+                <a class="nav-link" href="solicitantes.html">Solicitantes</a>
+                <a class="nav-link" href="prestamos.html">Préstamos</a>
+                <a class="nav-link active" href="devoluciones.html">Devoluciones</a>
+                <a class="nav-link" href="consultas.html">Consultas</a>
+            </nav>
+        </aside>
+
+        <div class="main-area">
+
+            <!-- ================================================================
+                 3. BARRA SUPERIOR (TÍTULO, PERFIL Y BOTÓN CERRAR SESIÓN)
+                 ================================================================ -->
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div>
+                    <p class="eyebrow">Recepción</p>
+                    <h1>Registro de devoluciones</h1>
+                </div>
+                <div class="user-area">
+                    <span id="currentUser" class="user-chip"></span>
+                    <button class="button button-ghost" data-logout>Cerrar sesión</button>
+                </div>
+            </header>
+
+            <main class="content">
+
+                <!-- ============================================================
+                     4. ENCABEZADO DE SECCIÓN
+                     ============================================================ -->
+                <div class="page-intro">
+                    <div>
+                        <p class="eyebrow">Cierre de préstamo</p>
+                        <h2>Recibir un equipo</h2>
+                        <p>La devolución conserva el préstamo histórico y actualiza la condición del equipo.</p>
+                    </div>
+                </div>
+
+                <!-- ============================================================
+                     5. FORMULARIO DE DEVOLUCIÓN (OCULTO EN PERFIL CONSULTA)
+                     ============================================================ -->
+                <section class="panel admin-only">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">Formulario demostrativo</p>
+                            <h3>Registrar devolución</h3>
+                        </div>
+                        <span class="tag">Sin persistencia</span>
+                    </div>
+
+                    <form class="form-grid demo-form">
+                        <label>Préstamo activo
+                            <select name="prestamo_id">
+                                <option>#1001 · EQ-LAP-001 · María López Hernández</option>
+                            </select>
+                        </label>
+
+                        <label>Usuario que recibe
+                            <select name="usuario_devolucion_id">
+                                <option>1 · admin_soporte</option>
+                            </select>
+                        </label>
+
+                        <label>Fecha de devolución
+                            <input name="fecha_devolucion" type="datetime-local" value="2026-11-20T10:30">
+                        </label>
+
+                        <label>Condición de regreso
+                            <select name="condicion_regreso">
+                                <option>BUENA</option>
+                                <option>REGULAR</option>
+                                <option>DANADA</option>
+                            </select>
+                        </label>
+
+                        <label class="field-wide">Observaciones
+                            <textarea name="observaciones" rows="3" placeholder="Golpes, faltantes o notas de revisión"></textarea>
+                        </label>
+
+                        <div class="field-wide form-actions">
+                            <button class="button button-primary" type="submit">Registrar devolución</button>
+                            <button class="button button-secondary" type="reset">Limpiar</button>
+                        </div>
+                    </form>
+
+                    <p class="form-message" data-form-message></p>
+                </section>
+
+                <!-- ============================================================
+                     6. TARJETAS INFORMATIVAS DE CRITERIO DE DISPONIBILIDAD
+                     ============================================================ -->
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">Criterio de disponibilidad</p>
+                            <h3>Resultado esperado</h3>
+                        </div>
+                    </div>
+
+                    <div class="return-options">
+                        <div class="return-option success">
+                            <strong>BUENA / REGULAR</strong>
+                            <span>El equipo puede volver a DISPONIBLE.</span>
+                        </div>
+                        <div class="return-option warning">
+                            <strong>DAÑADA</strong>
+                            <span>El equipo debe pasar a MANTENIMIENTO.</span>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Conexión con la lógica JavaScript -->
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>
