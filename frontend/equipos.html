@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+
+<!-- ==========================================================================
+     1. CABECERA Y ENLACE A ESTILOS
+     ========================================================================== -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Equipos | Control de Préstamos</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body data-protected="true">
+    <div class="app-shell">
+
+        <!-- ====================================================================
+             2. MENÚ LATERAL IZQUIERDO (SIDEBAR)
+             ==================================================================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <span class="brand-mark">CT</span>
+                <span>Control<br><strong>Tech</strong></span>
+            </div>
+
+            <nav class="main-nav">
+                <a class="nav-link" href="index.html">Resumen</a>
+                <a class="nav-link active" href="equipos.html">Equipos</a>
+                <a class="nav-link" href="solicitantes.html">Solicitantes</a>
+                <a class="nav-link" href="prestamos.html">Préstamos</a>
+                <a class="nav-link" href="devoluciones.html">Devoluciones</a>
+                <a class="nav-link" href="consultas.html">Consultas</a>
+            </nav>
+        </aside>
+
+        <div class="main-area">
+
+            <!-- ================================================================
+                 3. BARRA SUPERIOR (TÍTULO, PERFIL Y BOTÓN CERRAR SESIÓN)
+                 ================================================================ -->
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div>
+                    <p class="eyebrow">Inventario</p>
+                    <h1>Equipos registrados</h1>
+                </div>
+                <div class="user-area">
+                    <span id="currentUser" class="user-chip"></span>
+                    <button class="button button-ghost" data-logout>Cerrar sesión</button>
+                </div>
+            </header>
+
+            <main class="content">
+
+                <!-- ============================================================
+                     4. ENCABEZADO DE SECCIÓN Y BOTÓN SUPERIOR (SOLO ADMIN)
+                     ============================================================ -->
+                <div class="page-intro">
+                    <div>
+                        <p class="eyebrow">Tabla equipos</p>
+                        <h2>Control individual del inventario</h2>
+                        <p>Cada unidad tiene un <code>numero_inventario</code> único y conserva su historial.</p>
+                    </div>
+                    <button class="button button-primary admin-only" data-demo-action="Agregar equipo">+ Agregar equipo</button>
+                </div>
+
+                <!-- ============================================================
+                     5. FORMULARIO PARA REGISTRAR EQUIPO (OCULTO EN PERFIL CONSULTA)
+                     ============================================================ -->
+                <section class="panel admin-only">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">Formulario demostrativo</p>
+                            <h3>Registrar equipo</h3>
+                        </div>
+                        <span class="tag">Sin persistencia</span>
+                    </div>
+
+                    <form class="form-grid demo-form">
+                        <label>Número de inventario
+                            <input name="numero_inventario" required placeholder="EQ-LAP-006">
+                        </label>
+
+                        <label>Descripción
+                            <input name="descripcion" required placeholder="Descripción del equipo">
+                        </label>
+
+                        <label>Categoría
+                            <select name="categoria_id">
+                                <option value="1">Computadoras portátiles</option>
+                                <option value="2">Proyectores</option>
+                                <option value="3">Equipos de red</option>
+                                <option value="4">Kits de electrónica</option>
+                                <option value="5">Herramientas y diagnóstico</option>
+                                <option value="6">Adaptadores y accesorios</option>
+                            </select>
+                        </label>
+
+                        <label>Marca
+                            <input name="marca" placeholder="Marca">
+                        </label>
+
+                        <label>Modelo
+                            <input name="modelo" placeholder="Modelo">
+                        </label>
+
+                        <label>Estado
+                            <select name="estado">
+                                <option>DISPONIBLE</option>
+                                <option>PRESTADO</option>
+                                <option>MANTENIMIENTO</option>
+                                <option>BAJA</option>
+                            </select>
+                        </label>
+
+                        <label>Condición
+                            <select name="condicion">
+                                <option>BUENA</option>
+                                <option>REGULAR</option>
+                                <option>DANADA</option>
+                            </select>
+                        </label>
+
+                        <label>Fecha de registro
+                            <input name="fecha_registro" type="date" value="2026-11-20">
+                        </label>
+
+                        <label class="field-wide">Observaciones
+                            <textarea name="observaciones" rows="2" placeholder="Notas del equipo"></textarea>
+                        </label>
+
+                        <div class="field-wide form-actions">
+                            <button class="button button-primary" type="submit">Guardar demostración</button>
+                            <button class="button button-secondary" type="reset">Limpiar</button>
+                        </div>
+                    </form>
+
+                    <p class="form-message" data-form-message></p>
+                </section>
+
+                <!-- ============================================================
+                     6. TABLA DE INVENTARIO Y BUSCADOR EN TIEMPO REAL
+                     ============================================================ -->
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">Inventario general</p>
+                            <h3>Situación actual de los equipos</h3>
+                        </div>
+                        <input class="table-search" data-table-search="equiposTable" placeholder="Buscar equipo..." aria-label="Buscar equipo">
+                    </div>
+
+                    <div class="table-wrap">
+                        <table id="equiposTable">
+                            <thead>
+                                <tr>
+                                    <th>Inventario</th>
+                                    <th>Descripción</th>
+                                    <th>Categoría</th>
+                                    <th>Marca / modelo</th>
+                                    <th>Estado</th>
+                                    <th>Condición</th>
+                                    <th class="admin-only">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>EQ-LAP-001</strong></td>
+                                    <td>Computadora portátil para préstamo académico</td>
+                                    <td>Computadoras portátiles</td>
+                                    <td>Lenovo · ThinkPad E14</td>
+                                    <td><span class="status status-danger">PRESTADO</span></td>
+                                    <td>BUENA</td>
+                                    <td class="admin-only"><button class="link-button">Editar</button> <button class="link-button danger">Eliminar</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>EQ-LAP-002</strong></td>
+                                    <td>Computadora portátil para préstamo académico</td>
+                                    <td>Computadoras portátiles</td>
+                                    <td>Dell · Latitude 5420</td>
+                                    <td><span class="status status-success">DISPONIBLE</span></td>
+                                    <td>BUENA</td>
+                                    <td class="admin-only"><button class="link-button">Editar</button> <button class="link-button danger">Eliminar</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>EQ-PRO-001</strong></td>
+                                    <td>Proyector para aulas y eventos</td>
+                                    <td>Proyectores</td>
+                                    <td>Epson · PowerLite X49</td>
+                                    <td><span class="status status-success">DISPONIBLE</span></td>
+                                    <td>BUENA</td>
+                                    <td class="admin-only"><button class="link-button">Editar</button> <button class="link-button danger">Eliminar</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>EQ-RED-001</strong></td>
+                                    <td>Switch administrable de red</td>
+                                    <td>Equipos de red</td>
+                                    <td>Cisco · SG350-10</td>
+                                    <td><span class="status status-success">DISPONIBLE</span></td>
+                                    <td>REGULAR</td>
+                                    <td class="admin-only"><button class="link-button">Editar</button> <button class="link-button danger">Eliminar</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>EQ-ELE-001</strong></td>
+                                    <td>Kit de electrónica para prácticas</td>
+                                    <td>Kits de electrónica</td>
+                                    <td>Arduino · Starter Kit</td>
+                                    <td><span class="status status-warning">MANTENIMIENTO</span></td>
+                                    <td>DANADA</td>
+                                    <td class="admin-only"><button class="link-button">Editar</button> <button class="link-button danger">Eliminar</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ============================================================
+                     7. NOTA DE REGLA DE NEGOCIO
+                     ============================================================ -->
+                <div class="prototype-note"><strong>Regla de negocio:</strong> los equipos en estado PRESTADO o MANTENIMIENTO no deben ofrecerse para un nuevo préstamo.</div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Conexión con la lógica JavaScript -->
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>
