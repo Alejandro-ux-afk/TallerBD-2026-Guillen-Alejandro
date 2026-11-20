@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+
+<!-- ==========================================================================
+     1. CABECERA Y ENLACE A ESTILOS
+     ========================================================================== -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel | Control de Préstamos</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<!-- data-protected="true" obliga a haber iniciado sesión en login.html -->
+<body data-protected="true">
+  <div class="app-shell">
+
+    <!-- ========================================================================
+         2. MENÚ LATERAL IZQUIERDO (SIDEBAR)
+         ======================================================================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-mark">CT</span>
+        <span>Control<br><strong>Tech</strong></span>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="nav-link active" href="index.html">Resumen</a>
+        <a class="nav-link" href="equipos.html">Equipos</a>
+        <a class="nav-link" href="solicitantes.html">Solicitantes</a>
+        <a class="nav-link" href="prestamos.html">Préstamos</a>
+        <a class="nav-link" href="devoluciones.html">Devoluciones</a>
+        <a class="nav-link" href="consultas.html">Consultas</a>
+      </nav>
+
+      <div class="sidebar-note">
+        <small>Frontend demostrativo</small><br>Preparado para futura integración con PHP 8 y MariaDB.
+      </div>
+    </aside>
+
+    <div class="main-area">
+
+      <!-- ======================================================================
+           3. BARRA SUPERIOR (TÍTULO, PERFIL ACTIVO Y BOTÓN CERRAR SESIÓN)
+           ====================================================================== -->
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+        <div>
+          <p class="eyebrow">Operación diaria</p>
+          <h1>Resumen del sistema</h1>
+        </div>
+        <div class="user-area">
+          <span id="currentUser" class="user-chip"></span>
+          <button class="button button-ghost" data-logout>Cerrar sesión</button>
+        </div>
+      </header>
+
+      <main class="content">
+
+        <!-- ====================================================================
+             4. BANNER PRINCIPAL AZUL (HERO)
+             ==================================================================== -->
+        <section class="hero">
+          <div>
+            <p class="eyebrow">Vista general</p>
+            <h2>Información lista para decidir.</h2>
+            <p>Consulta el inventario y controla las entregas sin perder el historial de cada equipo.</p>
+          </div>
+          <a class="button button-primary" href="prestamos.html">Registrar préstamo</a>
+        </section>
+
+        <!-- ====================================================================
+             5. TARJETAS NUMÉRICAS DE RESUMEN (4 INDICADORES)
+             ==================================================================== -->
+        <div class="metric-grid">
+          <article class="metric-card">
+            <span class="metric-label">Equipos registrados</span>
+            <strong>5</strong>
+            <span class="metric-detail">Inventario de prueba</span>
+          </article>
+
+          <article class="metric-card metric-green">
+            <span class="metric-label">Disponibles</span>
+            <strong>3</strong>
+            <span class="metric-detail">Listos para entregar</span>
+          </article>
+
+          <article class="metric-card metric-amber">
+            <span class="metric-label">En mantenimiento</span>
+            <strong>1</strong>
+            <span class="metric-detail">No se pueden prestar</span>
+          </article>
+
+          <article class="metric-card metric-red">
+            <span class="metric-label">Préstamos vencidos</span>
+            <strong>1</strong>
+            <span class="metric-detail">Requiere seguimiento</span>
+          </article>
+        </div>
+
+        <!-- ====================================================================
+             6. SECCIÓN DE DOS COLUMNAS: ACCESOS RÁPIDOS Y ALERTA DE VENCIMIENTO
+             ==================================================================== -->
+        <div class="two-column">
+
+          <!-- Columna izquierda: Accesos rápidos -->
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Accesos rápidos</p>
+                <h3>Operaciones principales</h3>
+              </div>
+            </div>
+            <div class="quick-links">
+              <a href="equipos.html" class="quick-link">
+                <span class="quick-icon">▣</span>
+                <span><strong>Gestionar equipos</strong><small>Inventario, estado y condición</small></span>
+                <b>→</b>
+              </a>
+              <a href="solicitantes.html" class="quick-link">
+                <span class="quick-icon">◎</span>
+                <span><strong>Gestionar solicitantes</strong><small>Personas y áreas institucionales</small></span>
+                <b>→</b>
+              </a>
+              <a href="devoluciones.html" class="quick-link">
+                <span class="quick-icon">↩</span>
+                <span><strong>Registrar devolución</strong><small>Recibir equipo y revisar condición</small></span>
+                <b>→</b>
+              </a>
+            </div>
+          </section>
+
+          <!-- Columna derecha: Préstamo vencido que requiere atención -->
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Seguimiento</p>
+                <h3>Préstamo que requiere atención</h3>
+              </div>
+              <span class="status status-danger">VENCIDO</span>
+            </div>
+            <div class="attention-card">
+              <strong>EQ-LAP-001 · Lenovo ThinkPad E14</strong>
+              <p>Lo tiene María López Hernández · Departamento Académico</p>
+              <div class="attention-meta">
+                <span>Vencía: 2026-11-18</span>
+                <a href="consultas.html">Ver historial →</a>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ====================================================================
+             7. NOTA INFORMATIVA INFERIOR
+             ==================================================================== -->
+        <div class="prototype-note"><strong>Nota del avance:</strong> las cifras y registros son demostrativos y no se guardan en MariaDB todavía. La integración real se realizará con PHP en la siguiente etapa.</div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Conexión con la lógica JavaScript -->
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>
