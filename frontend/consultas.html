@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+
+<!-- ==========================================================================
+     1. CABECERA Y ENLACE A ESTILOS
+     ========================================================================== -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Consultas | Control de Préstamos</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body data-protected="true">
+    <div class="app-shell">
+
+        <!-- ====================================================================
+             2. MENÚ LATERAL IZQUIERDO (SIDEBAR)
+             ==================================================================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <span class="brand-mark">CT</span>
+                <span>Control<br><strong>Tech</strong></span>
+            </div>
+
+            <nav class="main-nav">
+                <a class="nav-link" href="index.html">Resumen</a>
+                <a class="nav-link" href="equipos.html">Equipos</a>
+                <a class="nav-link" href="solicitantes.html">Solicitantes</a>
+                <a class="nav-link" href="prestamos.html">Préstamos</a>
+                <a class="nav-link" href="devoluciones.html">Devoluciones</a>
+                <a class="nav-link active" href="consultas.html">Consultas</a>
+            </nav>
+        </aside>
+
+        <div class="main-area">
+
+            <!-- ================================================================
+                 3. BARRA SUPERIOR (TÍTULO, PERFIL Y BOTÓN CERRAR SESIÓN)
+                 ================================================================ -->
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div>
+                    <p class="eyebrow">Seguimiento</p>
+                    <h1>Consultas y reportes</h1>
+                </div>
+                <div class="user-area">
+                    <span id="currentUser" class="user-chip"></span>
+                    <button class="button button-ghost" data-logout>Cerrar sesión</button>
+                </div>
+            </header>
+
+            <main class="content">
+
+                <!-- ============================================================
+                     4. ENCABEZADO DE SECCIÓN
+                     ============================================================ -->
+                <div class="page-intro">
+                    <div>
+                        <p class="eyebrow">Información comprensible</p>
+                        <h2>Reportes operativos</h2>
+                        <p>Estas vistas representan las consultas SQL que se conectarán durante el backend.</p>
+                    </div>
+                </div>
+
+                <!-- ============================================================
+                     5. CUADRÍCULA DE LOS 5 REPORTES OBLIGATORIOS
+                     ============================================================ -->
+                <section class="report-grid">
+
+                    <!-- REPORTE 1: Listado general de equipos -->
+                    <article class="panel report-card">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">Reporte 1</p>
+                                <h3>Inventario general</h3>
+                            </div>
+                            <span class="count-badge">5 equipos</span>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Inventario</th>
+                                        <th>Descripción</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>EQ-LAP-001</td>
+                                        <td>Lenovo ThinkPad E14</td>
+                                        <td><span class="status status-danger">PRESTADO</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>EQ-LAP-002</td>
+                                        <td>Dell Latitude 5420</td>
+                                        <td><span class="status status-success">DISPONIBLE</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>EQ-PRO-001</td>
+                                        <td>Epson PowerLite X49</td>
+                                        <td><span class="status status-success">DISPONIBLE</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>EQ-ELE-001</td>
+                                        <td>Arduino Starter Kit</td>
+                                        <td><span class="status status-warning">MANTENIMIENTO</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>EQ-RED-001</td>
+                                        <td>Cisco SG350-10</td>
+                                        <td><span class="status status-success">DISPONIBLE</span>
+                                    </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <!-- REPORTE 2: Equipos disponibles -->
+                    <article class="panel report-card">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">Reporte 2</p>
+                                <h3>Equipos disponibles</h3>
+                            </div>
+                            <span class="count-badge green">3</span>
+                        </div>
+
+                        <ul class="compact-list">
+                            <li><strong>EQ-LAP-002</strong><span>Dell Latitude 5420</span></li>
+                            <li><strong>EQ-PRO-001</strong><span>Epson PowerLite X49</span></li>
+                            <li><strong>EQ-RED-001</strong><span>Cisco SG350-10</span></li>
+                        </ul>
+                    </article>
+
+                    <!-- REPORTE 3: Préstamos activos -->
+                    <article class="panel report-card">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">Reporte 3</p>
+                                <h3>Préstamos activos</h3>
+                            </div>
+                            <span class="count-badge red">1</span>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Equipo</th>
+                                        <th>Lo tiene</th>
+                                        <th>Entrega</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>EQ-LAP-001</td>
+                                        <td>María López Hernández</td>
+                                        <td>2026-11-15</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <!-- REPORTE 4: Préstamos vencidos -->
+                    <article class="panel report-card">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">Reporte 4</p>
+                                <h3>Préstamos vencidos</h3>
+                            </div>
+                            <span class="count-badge red">1</span>
+                        </div>
+
+                        <div class="overdue-item">
+                            <span class="status status-danger">VENCIDO</span>
+                            <div>
+                                <strong>EQ-LAP-001</strong>
+                                <p>María López Hernández</p>
+                            </div>
+                            <small>2 días</small>
+                        </div>
+                    </article>
+
+                    <!-- REPORTE 5: Historial de préstamos con buscador -->
+                    <article class="panel report-card report-wide">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">Reporte 5</p>
+                                <h3>Historial de préstamos</h3>
+                            </div>
+                            <div class="filter-row">
+                                <input class="table-search" data-table-search="historialTable" placeholder="Buscar persona o equipo..." aria-label="Filtrar historial">
+                            </div>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table id="historialTable">
+                                <thead>
+                                    <tr>
+                                        <th>Préstamo</th>
+                                        <th>Equipo</th>
+                                        <th>Solicitante</th>
+                                        <th>Fecha préstamo</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#1001</td>
+                                        <td>EQ-LAP-001 · Lenovo ThinkPad E14</td>
+                                        <td>María López Hernández</td>
+                                        <td>2026-11-15</td>
+                                        <td><span class="status status-danger">ACTIVO</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#0997</td>
+                                        <td>EQ-PRO-001 · Epson PowerLite X49</td>
+                                        <td>Carlos Martínez Ruiz</td>
+                                        <td>2026-11-03</td>
+                                        <td><span class="status status-neutral">DEVUELTO</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#0992</td>
+                                        <td>EQ-LAP-002 · Dell Latitude 5420</td>
+                                        <td>Sofía Ramírez Torres</td>
+                                        <td>2026-10-21</td>
+                                        <td><span class="status status-neutral">DEVUELTO</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- ============================================================
+                     6. NOTA INFORMATIVA INFERIOR
+                     ============================================================ -->
+                <div class="prototype-note"><strong>Nota:</strong> en el backend, estos reportes utilizarán consultas con JOIN para mostrar nombres comprensibles en lugar de solo identificadores.</div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Conexión con la lógica JavaScript -->
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>
