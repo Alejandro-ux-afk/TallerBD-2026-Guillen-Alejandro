@@ -1,0 +1,26 @@
+
+CREATE DATABASE IF NOT EXISTS `db_inventario-12`
+    CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE USER IF NOT EXISTS 'usrdb-12'@'localhost' IDENTIFIED BY 'user12';
+
+ALTER USER 'usrdb-12'@'localhost' IDENTIFIED BY 'user12';
+
+-- Dos roles de base de datos
+CREATE ROLE IF NOT EXISTS rol_prestamos_admin;
+CREATE ROLE IF NOT EXISTS rol_prestamos_consulta;
+
+-- Administrador: solo sobre SU base de datos (nunca privilegios globales)
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, REFERENCES,
+      CREATE ROUTINE, ALTER ROUTINE, EXECUTE, TRIGGER
+      ON `db_inventario-12`.* TO rol_prestamos_admin;
+
+-- Consulta: solo lectura
+GRANT SELECT, EXECUTE ON `db_inventario-12`.* TO rol_prestamos_consulta;
+
+GRANT rol_prestamos_admin TO 'usrdb-12'@'localhost';
+SET DEFAULT ROLE rol_prestamos_admin FOR 'usrdb-12'@'localhost';
+
+FLUSH PRIVILEGES;
+
+-- Comprobar:  SHOW GRANTS FOR 'usrdb-12'@'localhost';
