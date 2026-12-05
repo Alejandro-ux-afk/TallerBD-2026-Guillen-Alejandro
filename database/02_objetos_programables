@@ -1,0 +1,92 @@
+USE `db_inventario-12`;
+
+-- Contraseña de los usuarios de la aplicación (se llena con instalar_usuarios.php)
+ALTER TABLE usuarios_sistema
+    ADD COLUMN IF NOT EXISTS password_hash VARCHAR(255) NULL AFTER nombre_usuario;
+
+DELIMITER //
+
+-- FUNCIÓN: devuelve 1 si el equipo se puede prestar, 0 si no.
+DROP FUNCTION IF EXISTS fn_equipo_disponible //
+CREATE FUNCTION fn_equipo_disponible(p_equipo_id INT UNSIGNED)
+RETURNS TINYINT
+READS SQL DATA
+BEGIN
+    DECLARE v_estado VARCHAR(20);
+
+    SELECT estado INTO v_estado
+    FROM equipos
+    WHERE equipo_id = p_equipo_id;
+
+    IF v_estado = 'DISPONIBLE' THEN
+        RETURN 1;
+    END IF;
+    RETURN 0;
+END //
+
+-- PROCEDIMIENTO: registra un préstamo de forma atómica.
+-- Bloquea la fila del equipo (FOR UPDATE) para que dos encargados no presten
+-- el mismo equipo a la vez; valida con la función; inserta; COMMIT.
+-- Si algo falla: ROLLBACK y se devuelve el error.
+DROP PROCEDURE IF EXISTS sp_registrar_prestamo //
+CREATE PROCEDURE sp_registrar_prestamo(
+    IN p_equipo_id INT UNSIGNED,
+    IN p_solicitante_id INT UNSIGNED,
+    IN p_usuario_id INT UNSIGNED,
+    IN p_fecha_prevista DATE,
+    IN p_observaciones VARCHAR(255)
+)
+BEGIN
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    START TRANSACTION;
+
+    SELECT equipo_id FROM equipos
+    WHERE equipo_id = p_equipo_id
+    FOR UPDATE;
+
+    IF fn_equipo_disponible(p_equipo_id) = 0 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'El equipo no esta disponible (prestado, en mantenimiento o de baja)';
+    END IF;
+
+    INSERT INTO prestamos
+        (equipo_id, solicitante_id, usuario_prestamo_id,
+         fecha_devolucion_prevista, observaciones)
+    VALUES
+        (p_equipo_id, p_solicitante_id, p_usuario_id,
+         p_fecha_prevista, p_observaciones);
+
+    COMMIT;
+END //
+
+-- MEJORA: al devolver, el equipo queda con la condición con que regresó.
+-- Reemplaza el trigger original trg_prestamos_sincronizar_update.
+DROP TRIGGER IF EXISTS trg_prestamos_sincronizar_update //
+CREATE TRIGGER trg_prestamos_sincronizar_update
+AFTER UPDATE ON prestamos
+FOR EACH ROW
+BEGIN
+    IF NEW.estado = 'ACTIVO' AND OLD.estado <> 'ACTIVO' THEN
+        UPDATE equipos SET estado = 'PRESTADO'
+        WHERE equipo_id = NEW.equipo_id;
+
+    ELSEIF NEW.estado = 'CANCELADO' AND OLD.estado = 'ACTIVO' THEN
+        UPDATE equipos SET estado = 'DISPONIBLE'
+        WHERE equipo_id = OLD.equipo_id;
+
+    ELSEIF NEW.estado = 'DEVUELTO' AND OLD.estado <> 'DEVUELTO' THEN
+        UPDATE equipos e
+        INNER JOIN devoluciones d ON d.prestamo_id = NEW.prestamo_id
+        SET e.estado = CASE WHEN d.condicion_regreso = 'DANADA'
+                            THEN 'MANTENIMIENTO' ELSE 'DISPONIBLE' END,
+            e.condicion = d.condicion_regreso
+        WHERE e.equipo_id = NEW.equipo_id;
+    END IF;
+END //
+
+DELIMITER ;
