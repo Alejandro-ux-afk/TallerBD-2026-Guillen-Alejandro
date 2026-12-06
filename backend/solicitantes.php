@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/config/conexion.php';
 require_once __DIR__ . '/config/sesion.php';
+require_once __DIR__ . '/config/plantilla.php';
 requiere_login();
 
 $mensaje = '';
@@ -39,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':departamento' => trim($_POST['departamento'] ?? ''),
                 ':telefono' => trim($_POST['telefono'] ?? '') ?: null,
                 ':correo' => trim($_POST['correo'] ?? '') ?: null,
-                ':activo' => isset($_POST['activo']) ? 1 : 0,
+                ':activo' => (int) ($_POST['activo'] ?? 1),
                 ':id' => (int) ($_POST['solicitante_id'] ?? 0)
             ]);
             $mensaje = 'Solicitante actualizado correctamente.';
@@ -73,67 +74,101 @@ $solicitantes = $conexion->query(
      ORDER BY s.nombre_completo'
 )->fetchAll();
 ?>
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solicitantes</title>
-    <style>body{font-family:Arial,sans-serif;margin:30px;color:#172033}form{display:grid;gap:10px;max-width:520px;padding:18px;background:#f1f5fb;border-radius:8px}input,select,textarea,button{padding:10px;font:inherit}button,.boton{background:#1f4b99;color:white;border:0;border-radius:5px;text-decoration:none;padding:8px 12px;display:inline-block;cursor:pointer}.rojo{background:#a51d2d}.gris{background:#6b7585}table{border-collapse:collapse;width:100%;margin-top:24px}th,td{border:1px solid #ccc;padding:9px;text-align:left}th{background:#e8eef8}.ok{color:#126b35}.error{color:#a51d2d}.acciones{display:flex;gap:6px;flex-wrap:wrap}.acciones form{display:inline;padding:0;background:none;max-width:none}.tabla{overflow-x:auto}@media(max-width:700px){table{font-size:.85rem}}</style>
-</head>
-<body>
-    <h1>Solicitantes</h1>
-    <p><a href="index.php">Inicio</a> | <a href="equipos.php">Equipos</a> | <a href="solicitantes.php">Solicitantes</a> | <a href="prestamos.php">Préstamos</a> | <a href="devoluciones.php">Devoluciones</a> | <a href="consultas.php">Consultas</a> | <a href="logout.php">Salir (<?= htmlspecialchars($_SESSION['nombre_usuario']) ?>)</a></p>
-    <?php if ($mensaje): ?><p class="ok"><?= htmlspecialchars($mensaje) ?></p><?php endif; ?>
-    <?php if ($error): ?><p class="error"><?= htmlspecialchars($error) ?></p><?php endif; ?>
+<?php inicio_pagina('Solicitantes', 'solicitantes', 'Personal', 'Solicitantes registrados'); ?>
+<?php mostrar_mensajes($mensaje, $error); ?>
 
-    <?php if (es_admin()): ?>
-    <h2><?= $editar ? 'Editar solicitante' : 'Registrar solicitante' ?></h2>
-    <form method="post" action="solicitantes.php">
+<div class="page-intro">
+    <div>
+        <p class="eyebrow">Tabla solicitantes</p>
+        <h2>Personas que piden equipo</h2>
+        <p>Cada persona conserva la relación con todos los préstamos que ha realizado.</p>
+    </div>
+</div>
+
+<?php if (es_admin()): ?>
+<section class="panel">
+    <div class="panel-heading">
+        <div>
+            <p class="eyebrow"><?= $editar ? 'Edición' : 'Alta' ?></p>
+            <h3><?= $editar ? 'Editar solicitante' : 'Registrar solicitante' ?></h3>
+        </div>
+    </div>
+    <form method="post" action="solicitantes.php" class="form-grid">
         <input type="hidden" name="accion" value="<?= $editar ? 'editar' : 'crear' ?>">
         <?php if ($editar): ?><input type="hidden" name="solicitante_id" value="<?= (int) $editar['solicitante_id'] ?>"><?php endif; ?>
-        <label>Número institucional / de empleado<input type="text" name="numero_institucional" maxlength="30" required value="<?= htmlspecialchars($editar['numero_institucional'] ?? '') ?>"></label>
-        <label>Nombre completo<input type="text" name="nombre_completo" maxlength="150" required value="<?= htmlspecialchars($editar['nombre_completo'] ?? '') ?>"></label>
-        <label>Departamento / área<input type="text" name="departamento" maxlength="100" required value="<?= htmlspecialchars($editar['departamento'] ?? '') ?>"></label>
-        <label>Teléfono<input type="text" name="telefono" maxlength="25" value="<?= htmlspecialchars($editar['telefono'] ?? '') ?>"></label>
-        <label>Correo<input type="email" name="correo" maxlength="120" value="<?= htmlspecialchars($editar['correo'] ?? '') ?>"></label>
+
+        <label>Número institucional / de empleado
+            <input type="text" name="numero_institucional" maxlength="30" required value="<?= htmlspecialchars($editar['numero_institucional'] ?? '') ?>">
+        </label>
+        <label>Nombre completo
+            <input type="text" name="nombre_completo" maxlength="150" required value="<?= htmlspecialchars($editar['nombre_completo'] ?? '') ?>">
+        </label>
+        <label>Departamento / área
+            <input type="text" name="departamento" maxlength="100" required value="<?= htmlspecialchars($editar['departamento'] ?? '') ?>">
+        </label>
+        <label>Teléfono
+            <input type="text" name="telefono" maxlength="25" value="<?= htmlspecialchars($editar['telefono'] ?? '') ?>">
+        </label>
+        <label>Correo
+            <input type="email" name="correo" maxlength="120" value="<?= htmlspecialchars($editar['correo'] ?? '') ?>">
+        </label>
         <?php if ($editar): ?>
-        <label><input type="checkbox" name="activo" value="1" style="width:auto" <?= $editar['activo'] ? 'checked' : '' ?>> Activo</label>
+        <label>Activo
+            <select name="activo">
+                <option value="1" <?= $editar['activo'] ? 'selected' : '' ?>>Sí</option>
+                <option value="0" <?= !$editar['activo'] ? 'selected' : '' ?>>No</option>
+            </select>
+        </label>
         <?php endif; ?>
-        <div class="acciones">
-            <button type="submit"><?= $editar ? 'Guardar cambios' : 'Registrar solicitante' ?></button>
-            <?php if ($editar): ?><a class="boton gris" href="solicitantes.php">Cancelar</a><?php endif; ?>
+
+        <div class="field-wide form-actions">
+            <button class="button button-primary" type="submit"><?= $editar ? 'Guardar cambios' : 'Registrar solicitante' ?></button>
+            <?php if ($editar): ?><a class="button button-secondary" href="solicitantes.php">Cancelar</a><?php endif; ?>
         </div>
     </form>
-    <?php endif; ?>
+</section>
+<?php endif; ?>
 
-    <div class="tabla">
-    <table>
-        <thead><tr><th>Número</th><th>Nombre</th><th>Departamento</th><th>Teléfono</th><th>Correo</th><th>Activo</th><th>Préstamos</th><?php if (es_admin()): ?><th>Acciones</th><?php endif; ?></tr></thead>
-        <tbody>
-        <?php foreach ($solicitantes as $solicitante): ?>
-            <tr>
-                <td><?= htmlspecialchars($solicitante['numero_institucional']) ?></td>
-                <td><?= htmlspecialchars($solicitante['nombre_completo']) ?></td>
-                <td><?= htmlspecialchars($solicitante['departamento']) ?></td>
-                <td><?= htmlspecialchars($solicitante['telefono'] ?? '') ?></td>
-                <td><?= htmlspecialchars($solicitante['correo'] ?? '') ?></td>
-                <td><?= $solicitante['activo'] ? 'Sí' : 'No' ?></td>
-                <td><?= (int) $solicitante['total_prestamos'] ?></td>
-                <?php if (es_admin()): ?>
-                <td><div class="acciones">
-                    <a class="boton" href="solicitantes.php?editar=<?= (int) $solicitante['solicitante_id'] ?>">Editar</a>
-                    <form method="post" action="solicitantes.php" onsubmit="return confirm('¿Eliminar este solicitante?');">
-                        <input type="hidden" name="accion" value="eliminar">
-                        <input type="hidden" name="solicitante_id" value="<?= (int) $solicitante['solicitante_id'] ?>">
-                        <button type="submit" class="rojo">Eliminar</button>
-                    </form>
-                </div></td>
-                <?php endif; ?>
-            </tr>
-        <?php endforeach; ?>
-        </tbody>
-    </table>
+<section class="panel">
+    <div class="panel-heading">
+        <div>
+            <p class="eyebrow">Directorio</p>
+            <h3>Solicitantes registrados</h3>
+        </div>
+        <input class="table-search" data-table-search="solicitantesTable" placeholder="Buscar solicitante..." aria-label="Buscar solicitante">
     </div>
-</body>
-</html>
+    <div class="table-wrap">
+        <table id="solicitantesTable">
+            <thead>
+                <tr>
+                    <th>Número</th><th>Nombre</th><th>Departamento</th><th>Teléfono</th><th>Correo</th><th>Activo</th><th>Préstamos</th>
+                    <?php if (es_admin()): ?><th>Acciones</th><?php endif; ?>
+                </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($solicitantes as $solicitante): ?>
+                <tr>
+                    <td><strong><?= htmlspecialchars($solicitante['numero_institucional']) ?></strong></td>
+                    <td><?= htmlspecialchars($solicitante['nombre_completo']) ?></td>
+                    <td><?= htmlspecialchars($solicitante['departamento']) ?></td>
+                    <td><?= htmlspecialchars($solicitante['telefono'] ?? '') ?></td>
+                    <td><?= htmlspecialchars($solicitante['correo'] ?? '') ?></td>
+                    <td><span class="status <?= $solicitante['activo'] ? 'status-success' : 'status-neutral' ?>"><?= $solicitante['activo'] ? 'Activo' : 'Inactivo' ?></span></td>
+                    <td><?= (int) $solicitante['total_prestamos'] ?></td>
+                    <?php if (es_admin()): ?>
+                    <td>
+                        <a class="link-button" href="solicitantes.php?editar=<?= (int) $solicitante['solicitante_id'] ?>">Editar</a>
+                        <form method="post" action="solicitantes.php" style="display:inline" onsubmit="return confirm('¿Eliminar este solicitante?');">
+                            <input type="hidden" name="accion" value="eliminar">
+                            <input type="hidden" name="solicitante_id" value="<?= (int) $solicitante['solicitante_id'] ?>">
+                            <button type="submit" class="link-button danger">Eliminar</button>
+                        </form>
+                    </td>
+                    <?php endif; ?>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+</section>
+<?php fin_pagina(); ?>
