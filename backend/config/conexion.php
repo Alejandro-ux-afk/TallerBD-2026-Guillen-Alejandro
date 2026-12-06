@@ -3,7 +3,7 @@
 $host = 'localhost';
 $baseDatos = 'db_inventario-12';
 $usuario = 'usrdb-12';
-$contrasena = 'user12';
+$contrasena = '552234';
 
 try {
     $conexion = new PDO(
