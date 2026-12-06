@@ -1,5 +1,6 @@
 <?php
 // Control de sesión y perfiles (Administrador / Consulta). Se usa en todas las páginas.
+ini_set('session.gc_probability', '0');
 session_start();
 
 function requiere_login(): void
