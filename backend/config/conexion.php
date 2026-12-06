@@ -1,9 +1,9 @@
 <?php
 
 $host = 'localhost';
-$baseDatos = 'control_prestamos';
-$usuario = 'usrdb-01';
-$contrasena = 'contra_de_ejemplo';
+$baseDatos = 'db_inventario-12';
+$usuario = 'usrdb-12';
+$contrasena = 'user12';
 
 try {
     $conexion = new PDO(
