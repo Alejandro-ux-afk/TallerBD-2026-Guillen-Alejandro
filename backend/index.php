@@ -1,31 +1,45 @@
 <?php
 require_once __DIR__ . '/config/conexion.php';
+require_once __DIR__ . '/config/sesion.php';
+require_once __DIR__ . '/config/plantilla.php';
+requiere_login();
 
-$totalEquipos = (int) $conexion->query('SELECT COUNT(*) FROM equipos')->fetchColumn();
-$totalPrestamos = (int) $conexion->query('SELECT COUNT(*) FROM prestamos')->fetchColumn();
-$totalActivos = (int) $conexion->query("SELECT COUNT(*) FROM prestamos WHERE estado = 'ACTIVO'")->fetchColumn();
+$totalEquipos  = (int) $conexion->query('SELECT COUNT(*) FROM equipos')->fetchColumn();
+$disponibles   = (int) $conexion->query("SELECT COUNT(*) FROM equipos WHERE estado = 'DISPONIBLE'")->fetchColumn();
+$mantenimiento = (int) $conexion->query("SELECT COUNT(*) FROM equipos WHERE estado = 'MANTENIMIENTO'")->fetchColumn();
+$vencidos      = (int) $conexion->query("SELECT COUNT(*) FROM prestamos WHERE estado = 'ACTIVO' AND fecha_devolucion_prevista < CURDATE()")->fetchColumn();
 ?>
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Control de préstamos</title>
-    <style>body{font-family:Arial,sans-serif;max-width:1000px;margin:40px auto;padding:0 20px;color:#172033}nav{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}a{background:#1f4b99;color:white;padding:12px 16px;border-radius:6px;text-decoration:none}.cards{display:flex;gap:16px;flex-wrap:wrap}.card{border:1px solid #ddd;border-radius:8px;padding:18px;min-width:180px}.numero{font-size:2rem;font-weight:bold}</style>
-</head>
-<body>
-    <h1>Sistema de control de préstamos</h1>
-    <p>Integración PHP 8 + MariaDB con datos reales.</p>
-    <nav>
-        <a href="equipos.php">Equipos</a>
-        <a href="prestamos.php">Préstamos</a>
-        <a href="devoluciones.php">Devoluciones</a>
-        <a href="prueba_conexion.php">Prueba de conexión</a>
-    </nav>
-    <section class="cards">
-        <div class="card"><div class="numero"><?= $totalEquipos ?></div><div>Equipos</div></div>
-        <div class="card"><div class="numero"><?= $totalPrestamos ?></div><div>Préstamos registrados</div></div>
-        <div class="card"><div class="numero"><?= $totalActivos ?></div><div>Préstamos activos</div></div>
-    </section>
-</body>
-</html>
+<?php inicio_pagina('Resumen', 'index', 'Operación diaria', 'Resumen del sistema'); ?>
+
+<section class="hero">
+    <div>
+        <p class="eyebrow">Vista general</p>
+        <h2>Información lista para decidir.</h2>
+        <p>Consulta el inventario y controla las entregas sin perder el historial de cada equipo.</p>
+    </div>
+    <?php if (es_admin()): ?><a class="button button-primary" href="prestamos.php">Registrar préstamo</a><?php endif; ?>
+</section>
+
+<div class="metric-grid">
+    <article class="metric-card">
+        <span class="metric-label">Equipos registrados</span>
+        <strong><?= $totalEquipos ?></strong>
+        <span class="metric-detail">Inventario total</span>
+    </article>
+    <article class="metric-card metric-green">
+        <span class="metric-label">Disponibles</span>
+        <strong><?= $disponibles ?></strong>
+        <span class="metric-detail">Listos para entregar</span>
+    </article>
+    <article class="metric-card metric-amber">
+        <span class="metric-label">En mantenimiento</span>
+        <strong><?= $mantenimiento ?></strong>
+        <span class="metric-detail">No se pueden prestar</span>
+    </article>
+    <article class="metric-card metric-red">
+        <span class="metric-label">Préstamos vencidos</span>
+        <strong><?= $vencidos ?></strong>
+        <span class="metric-detail">Requieren seguimiento</span>
+    </article>
+</div>
+<?php fin_pagina(); ?>
