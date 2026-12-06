@@ -1,0 +1,103 @@
+<?php
+function inicio_pagina(string $titulo, string $activa, string $etiqueta, string $encabezado): void
+{
+    $enlaces = [
+        'index'        => ['Resumen', 'index.php'],
+        'equipos'      => ['Equipos', 'equipos.php'],
+        'solicitantes' => ['Solicitantes', 'solicitantes.php'],
+        'prestamos'    => ['Préstamos', 'prestamos.php'],
+        'devoluciones' => ['Devoluciones', 'devoluciones.php'],
+        'consultas'    => ['Consultas', 'consultas.php'],
+    ];
+    ?>
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= htmlspecialchars($titulo) ?> | Control de Préstamos</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <span class="brand-mark">CT</span>
+            <span>Control<br><strong>Tech</strong></span>
+        </div>
+        <nav class="main-nav">
+            <?php foreach ($enlaces as $clave => $enlace): ?>
+                <a class="nav-link<?= $clave === $activa ? ' active' : '' ?>" href="<?= $enlace[1] ?>"><?= $enlace[0] ?></a>
+            <?php endforeach; ?>
+        </nav>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+            <div>
+                <p class="eyebrow"><?= htmlspecialchars($etiqueta) ?></p>
+                <h1><?= htmlspecialchars($encabezado) ?></h1>
+            </div>
+            <div class="user-area">
+                <span class="user-chip"><?= htmlspecialchars($_SESSION['nombre_usuario'] ?? '') ?> · <?= htmlspecialchars($_SESSION['rol'] ?? '') ?></span>
+                <a class="button button-ghost" href="logout.php">Cerrar sesión</a>
+            </div>
+        </header>
+        <main class="content">
+<?php
+}
+
+function fin_pagina(): void
+{
+    ?>
+        </main>
+    </div>
+</div>
+<script>
+    // Menú lateral en pantallas pequeñas
+    var boton = document.getElementById('menuToggle');
+    var menu = document.getElementById('sidebar');
+    if (boton && menu) { boton.addEventListener('click', function () { menu.classList.toggle('open'); }); }
+
+    // Buscador de tablas
+    document.querySelectorAll('[data-table-search]').forEach(function (campo) {
+        campo.addEventListener('input', function () {
+            var texto = campo.value.toLowerCase();
+            document.querySelectorAll('#' + campo.dataset.tableSearch + ' tbody tr').forEach(function (fila) {
+                fila.style.display = fila.textContent.toLowerCase().indexOf(texto) === -1 ? 'none' : '';
+            });
+        });
+    });
+</script>
+</body>
+</html>
+<?php
+}
+
+function mostrar_mensajes(string $mensaje, string $error): void
+{
+    if ($mensaje !== '') {
+        echo '<p class="form-message" style="color:#126b35;background:#e6f6ec;padding:10px 14px;border-radius:8px">' . htmlspecialchars($mensaje) . '</p>';
+    }
+    if ($error !== '') {
+        echo '<p class="form-message" style="color:#a51d2d;background:#fdecee;padding:10px 14px;border-radius:8px">' . htmlspecialchars($error) . '</p>';
+    }
+}
+
+// Color de la etiqueta de estado
+function clase_estado(string $estado): string
+{
+    switch ($estado) {
+        case 'DISPONIBLE':
+        case 'DEVUELTO':
+            return 'status-success';
+        case 'PRESTADO':
+            return 'status-danger';
+        case 'MANTENIMIENTO':
+        case 'ACTIVO':
+            return 'status-warning';
+        default:
+            return 'status-neutral';
+    }
+}
